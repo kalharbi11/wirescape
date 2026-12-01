@@ -52,7 +52,7 @@ jobs:
         run: |
           set -o pipefail
           ctest --test-dir build/web-native -R '^web_engine_tests$' -V --no-tests=error | tee build/web-native/telemetry-timing.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: native-web-telemetry-timing-${{ github.sha }}
           path: build/web-native/telemetry-timing.txt
@@ -68,7 +68,7 @@ jobs:
           emcmake cmake -S native/web -B build/web-wasm -G Ninja -DCMAKE_BUILD_TYPE=Release
           cmake --build build/web-wasm
           ls -l build/web-wasm/wirescape.wasm
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: wirescape-wasm
           path: build/web-wasm/wirescape.wasm
@@ -103,7 +103,7 @@ jobs:
         run: npx playwright test -c playwright.web.config.ts
       - name: Upload failure output
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: web-demo-failures-${{ github.sha }}
           path: apps/studio/test-results/
