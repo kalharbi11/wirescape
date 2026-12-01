@@ -127,7 +127,7 @@ jobs:
       page_url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
   live:
     # Post-deploy check: the same browser tests against the published site.
     needs: deploy
