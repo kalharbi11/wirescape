@@ -49,7 +49,7 @@ jobs:
       - run: npm test
       - name: Upload failure screenshots and traces
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: web-failures-${{ github.sha }}
           path: apps/studio/test-results/
