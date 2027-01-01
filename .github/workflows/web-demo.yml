@@ -39,7 +39,7 @@ jobs:
           <p>Wirescape has moved to <a href="https://kalharbi11.github.io/wirescape-lab/">kalharbi11.github.io/wirescape-lab</a>.</p>
           HTML
           cp site/index.html site/404.html
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - id: deployment
